@@ -4,6 +4,8 @@ import { boundary } from "@shopify/shopify-app-react-router/server";
 import { AppProvider } from "@shopify/shopify-app-react-router/react";
 
 import { authenticate } from "../shopify.server";
+import { OceanShell } from "../ui/OceanUI";
+import "../ui/ocean.css";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   await authenticate.admin(request);
@@ -17,11 +19,11 @@ export default function App() {
 
   return (
     <AppProvider apiKey={apiKey}>
-      <s-app-nav>
-        <s-link href="/app">Home</s-link>
-        <s-link href="/app/additional">Additional page</s-link>
-      </s-app-nav>
-      <Outlet />
+      {/* Ocean owns this app's six destinations; do not register a duplicate
+          page menu in the Shopify shell. App Bridge remains provided above. */}
+      <OceanShell>
+        <Outlet />
+      </OceanShell>
     </AppProvider>
   );
 }

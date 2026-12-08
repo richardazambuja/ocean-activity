@@ -1,0 +1,16 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "96226bf8bcde6fbe7286d1414d745527"
+application_url = "https://example.com"
+embedded = true
+name = "Ocean Activity - Ocean Joias"
+
+[webhooks]
+api_version = "2027-01"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_customer_events,read_customers,read_products,write_app_proxy,write_pixels"
+
+[auth]
+redirect_urls = [ "https://example.com/api/auth" ]

@@ -1,0 +1,9 @@
+# Inicialização segura: ativação explícita pelo painel após validação.
+OCEAN_CART_ENABLED=false
+OCEAN_CART_AUDIENCE=b2b
+OCEAN_CART_CUSTOMER_ALLOWLIST=
+# CartControl.enabled precisa ser true; a empresa/local são validados na Shopify.
+# Preservar DATABASE_URL, OCEAN_TARGET_SHOP, SCOPES e todas as variáveis do Pixel.
+# Recuperação entre dispositivos foi removida. Não requer read_orders nem novos serviços.
+# Retenção fixa no backend: 7 dias desde inclusão, remoção ou alteração de quantidade.
+# Leituras, login e metadados não renovam a retenção.

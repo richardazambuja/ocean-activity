@@ -1,0 +1,62 @@
+{
+  "cartId": "draft-fixture",
+  "cartVersion": 1,
+  "generation": "fixture",
+  "contentHash": "fixture",
+  "company": "Empresa Fictícia",
+  "companyLocation": "Matriz Fictícia",
+  "buyer": "Compradora Fictícia",
+  "models": 2,
+  "pieces": 5,
+  "savedTotal": 12500,
+  "total": 11900,
+  "currency": "BRL",
+  "lines": [
+    {
+      "variantId": "gid://shopify/ProductVariant/101",
+      "productId": "gid://shopify/Product/201",
+      "sku": "BR101",
+      "title": "Produto Brasil",
+      "quantity": 2,
+      "savedPrice": 2500,
+      "currentPrice": 2500,
+      "inventory": 50,
+      "tracked": true,
+      "origin": "BRAZIL"
+    },
+    {
+      "variantId": "gid://shopify/ProductVariant/102",
+      "productId": "gid://shopify/Product/202",
+      "sku": " inst102 ",
+      "title": "Produto China",
+      "quantity": 3,
+      "savedPrice": 2500,
+      "currentPrice": 2300,
+      "inventory": 50,
+      "tracked": true,
+      "origin": "CHINA"
+    }
+  ],
+  "billingAddress": {
+    "address1": "Rua Fictícia, 1",
+    "city": "São Paulo",
+    "countryCode": "BR",
+    "zip": "01001000",
+    "provinceCode": "SP",
+    "company": "Empresa Fictícia"
+  },
+  "shippingAddress": {
+    "address1": "Rua Fictícia, 2",
+    "city": "São Paulo",
+    "countryCode": "BR",
+    "zip": "01001000",
+    "provinceCode": "SP",
+    "company": "Empresa Fictícia"
+  },
+  "warnings": [
+    "Preço de inst102: salvo R$ 25.00; B2B vigente R$ 23.00.",
+    "Frete não definido. Revisar estoque, pedido mínimo e condições comerciais antes de finalizar."
+  ],
+  "blockers": [],
+  "input": {}
+}

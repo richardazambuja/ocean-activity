@@ -1,0 +1,14 @@
+{% if block.settings.enabled and customer.b2b? and customer.current_company and customer.current_location %}
+  <div id="ocean-persistent-cart" data-customer-id="{{ customer.id }}" data-company-id="{{ customer.current_company.id }}" data-company-location-id="{{ customer.current_location.id }}" data-proxy-path="{{ block.settings.proxy_path | escape }}" {{ block.shopify_attributes }}></div>
+  <script type="module" src="{{ 'ocean-persistent-cart.js' | asset_url }}"></script>
+{% endif %}
+{% schema %}
+{
+  "name": "Carrinhos salvos Ocean",
+  "target": "body",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Ativar persistência", "default": false },
+    { "type": "text", "id": "proxy_path", "label": "Caminho do App Proxy", "default": "/apps/ocean-activity" }
+  ]
+}
+{% endschema %}

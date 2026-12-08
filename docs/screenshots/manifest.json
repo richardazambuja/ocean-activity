@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-12-08T13:47:43.972Z",
+  "source": "Componentes reais em app/, com loaders substituídos somente no bundle local de documentação",
+  "fixture": "docs/tooling/interface-fixture.jsx",
+  "data": "100% sintéticos; não derivados de registros de clientes",
+  "databaseAccess": false,
+  "productionAccess": false,
+  "externalRequests": 0,
+  "mutationRequests": 0,
+  "browserErrors": [],
+  "captures": [
+    {
+      "file": "01-painel.png",
+      "path": "/app",
+      "viewport": "1586x1000",
+      "sha256": "47e2dda7876a0004ae7c4fc9b22fa4e43b49c7c8e75accc659e8d53592733d01"
+    },
+    {
+      "file": "01-painel-mobile.png",
+      "path": "/app",
+      "viewport": "390x844",
+      "sha256": "52b3f0c50c3d5a5ec58c75561705697c9cae610ede092457c895b3f3db6cfb48"
+    },
+    {
+      "file": "02-carrinhos.png",
+      "path": "/app/carrinhos",
+      "viewport": "1586x1000",
+      "sha256": "b9e5a5dedd9f32417deb6d29d6016f71241e3a199510adeefcc51f60c502d281"
+    },
+    {
+      "file": "02-carrinhos-mobile.png",
+      "path": "/app/carrinhos",
+      "viewport": "390x844",
+      "sha256": "f8d9d4c43cf461b69e886507e49b5c0255c8f85c1d64ee9658f9ee2ff3333c9a"
+    },
+    {
+      "file": "03-detalhes-carrinho.png",
+      "path": "/app/carrinhos?cart=documentation-cart-1",
+      "viewport": "1586x1000",
+      "sha256": "72a6848226d98d24299e93143b1d422b30fce8f699f4d51bbe4f2130f56dd9dd"
+    },
+    {
+      "file": "03-detalhes-carrinho-mobile.png",
+      "path": "/app/carrinhos?cart=documentation-cart-1",
+      "viewport": "390x844",
+      "sha256": "4cc1692db22193319a438d399e81ab0098e960567ec3b2fdd22990b1d2c93fec"
+    },
+    {
+      "file": "04-atividades.png",
+      "path": "/app/atividades",
+      "viewport": "1586x1000",
+      "sha256": "8c9cc0da0639cfd6dd9a7f6e7f9a005256443742c8567da8fc0581216ced83ea"
+    },
+    {
+      "file": "04-atividades-mobile.png",
+      "path": "/app/atividades",
+      "viewport": "390x844",
+      "sha256": "64a83c903cf91e0fae9fd7387c8526d7eba9517e5ffac9ca765cd8a6db75070c"
+    },
+    {
+      "file": "05-detalhes-cliente.png",
+      "path": "/app/clientes/900001",
+      "viewport": "1586x1000",
+      "sha256": "176a10ce1d61a51319f1fde6803ec396a57a5ab1a0b12a5557a9c7e045b202be"
+    },
+    {
+      "file": "05-detalhes-cliente-mobile.png",
+      "path": "/app/clientes/900001",
+      "viewport": "390x844",
+      "sha256": "f651ed9ade936d59aa3e2e2815f1c8a36483cf576420c70dc39bccec53da824e"
+    },
+    {
+      "file": "06-clientes-monitorados.png",
+      "path": "/app/clientes",
+      "viewport": "1586x1000",
+      "sha256": "f6cdf8a3695ab577ce378171f9569e1617c6668d29c314395824b016c5e82798"
+    },
+    {
+      "file": "06-clientes-monitorados-mobile.png",
+      "path": "/app/clientes",
+      "viewport": "390x844",
+      "sha256": "33f88bcada5fc1a7d19d54b1ca393627dac8d699e9878d65f3723784daa14fba"
+    },
+    {
+      "file": "07-rascunhos.png",
+      "path": "/app/rascunhos",
+      "viewport": "1586x1000",
+      "sha256": "14f2b53e0ff59d9649a84eb6fc428d6667dc3cf5711fecd4e665d974ccc0dbd1"
+    },
+    {
+      "file": "07-rascunhos-mobile.png",
+      "path": "/app/rascunhos",
+      "viewport": "390x844",
+      "sha256": "9fff7507777fe6c7e8f5607ef0e848590e79da5db4b238db8a4be65dfcb4eb65"
+    },
+    {
+      "file": "08-configuracoes.png",
+      "path": "/app/configuracoes",
+      "viewport": "1586x1000",
+      "sha256": "90c8f0086a1a154861f7ec0318b3c98c31223b59639f6f061e44b207a41db756"
+    },
+    {
+      "file": "08-configuracoes-mobile.png",
+      "path": "/app/configuracoes",
+      "viewport": "390x844",
+      "sha256": "9fbff3ce61460b8ec4dcf0e1e60a32a048dc79db09a931b4c000ab03c2586f8d"
+    }
+  ]
+}

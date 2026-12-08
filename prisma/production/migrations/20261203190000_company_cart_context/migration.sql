@@ -1,0 +1,12 @@
+ALTER TABLE "PersistentCart" ADD COLUMN "companyId" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "PersistentCart" ADD COLUMN "companyLocationId" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "PersistentCart" ADD COLUMN "companyLocationName" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "PersistentCart" ADD COLUMN "companyLinkStatus" TEXT NOT NULL DEFAULT 'UNRESOLVED';
+DROP INDEX "PersistentCart_shop_customerId_key";
+CREATE UNIQUE INDEX "cart_owner_context_key" ON "PersistentCart"("shop", "companyId", "companyLocationId", "customerId");
+CREATE INDEX "PersistentCart_shop_companyId_updatedAt_idx" ON "PersistentCart"("shop", "companyId", "updatedAt");
+ALTER TABLE "CartControl" ADD COLUMN "storageBytes" BIGINT;
+ALTER TABLE "CartControl" ADD COLUMN "storageCheckedAt" TIMESTAMP(3);
+ALTER TABLE "CartControl" ADD COLUMN "storageAlert" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "CartControl" ADD COLUMN "storageBlocked" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "PersistentCart" ADD COLUMN "skuSearchText" TEXT NOT NULL DEFAULT '';

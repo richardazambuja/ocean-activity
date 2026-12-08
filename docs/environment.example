@@ -1,0 +1,32 @@
+# Exemplo de DESENVOLVIMENTO. Copie para .env e substitua os placeholders.
+# Não contém credenciais reais. Não use a instalação oficial para testar.
+
+SHOPIFY_API_KEY=SUBSTITUA_PELO_IDENTIFICADOR_DO_APP_DEV
+SHOPIFY_API_SECRET=SUBSTITUA_PELO_SEGREDO_DO_APP_DEV
+SHOPIFY_APP_URL=https://example.invalid
+# A lista deve corresponder aos escopos já configurados/concedidos no app dev.
+# A configuração oficial inclui write_draft_orders; a padrão local não o declara.
+SCOPES=read_customer_events,read_customers,read_products,write_app_proxy,write_pixels
+
+OCEAN_TARGET_SHOP=sua-loja-dev.myshopify.com
+OCEAN_STOREFRONT_ORIGINS=https://sua-loja-dev.myshopify.com
+# Habilitar explicitamente apenas depois de configurar o ambiente correto.
+OCEAN_INGESTION_ENABLED=false
+OCEAN_PROXY_ENABLED=false
+OCEAN_CART_ENABLED=false
+OCEAN_CART_AUDIENCE=b2b
+OCEAN_CART_DRAFT_ENABLED=false
+# Vazia: sem restrição administrativa adicional; permissões nativas continuam exigidas.
+OCEAN_CART_DRAFT_ADMIN_ALLOWLIST=
+
+# Opcional: domínio adicional da instalação, se utilizado pelo SDK.
+# SHOP_CUSTOM_DOMAIN=
+
+# O schema SQLite da raiz NÃO usa DATABASE_URL.
+# Somente com schema/pacote PostgreSQL, em ambiente isolado ou autorizado:
+# DATABASE_URL=SUBSTITUA_PELA_CONEXAO_DO_POSTGRES_LOCAL_ISOLADO
+
+# Não introduzir novas permissões a partir deste exemplo.
+# OCEAN_CART_RESTORE_ENABLED, OCEAN_CART_CUSTOMER_ALLOWLIST e
+# OCEAN_CART_ORDER_WEBHOOK_READY são variáveis históricas, sem habilitação
+# dos respectivos fluxos no código ativo. Não foram incluídas como opções.

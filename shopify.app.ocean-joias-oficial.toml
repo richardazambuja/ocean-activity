@@ -1,0 +1,25 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "0ffa63349c447b12b55fdf934f325fd5"
+application_url = "https://ocean-activity-app-production.up.railway.app"
+embedded = true
+name = "Ocean Activity - Ocean Joias"
+
+[webhooks]
+api_version = "2026-10"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_customer_events,read_customers,read_products,write_app_proxy,write_pixels,write_draft_orders"
+optional_scopes = [ ]
+use_legacy_install_flow = false
+
+[auth]
+redirect_urls = [
+  "https://ocean-activity-app-production.up.railway.app/auth/callback"
+]
+
+[app_proxy]
+url = "/proxy/activity"
+prefix = "apps"
+subpath = "ocean-activity"

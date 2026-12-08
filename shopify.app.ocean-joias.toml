@@ -1,0 +1,25 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "6ab691675936a88d2884dbba98541dd6"
+application_url = "https://ocean-activity-app-production.up.railway.app"
+embedded = true
+name = "Ocean Activity"
+
+[webhooks]
+api_version = "2027-01"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_customer_events,read_customers,read_products,write_app_proxy,write_pixels"
+
+[auth]
+redirect_urls = ["https://ocean-activity-app-production.up.railway.app/auth/callback"]
+
+[build]
+include_config_on_deploy = true
+automatically_update_urls_on_dev = true
+
+[app_proxy]
+url = "/proxy/activity"
+prefix = "apps"
+subpath = "ocean-activity"

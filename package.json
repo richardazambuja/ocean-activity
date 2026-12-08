@@ -1,5 +1,5 @@
 {
-  "name": "app",
+  "name": "ocean-activity",
   "private": true,
   "scripts": {
     "build": "react-router build",
@@ -17,7 +17,13 @@
     "prisma": "prisma",
     "graphql-codegen": "graphql-codegen",
     "vite": "vite",
-    "typecheck": "react-router typegen && tsc --noEmit"
+    "typecheck": "react-router typegen && tsc --noEmit",
+    "test": "node scripts/test-carts.mjs",
+    "test:postgres": "node scripts/test-carts-postgres.mjs",
+    "cart:prepare-homologation": "node scripts/prepare-cart-homologation.mjs",
+    "cart:refresh-companies": "node scripts/refresh-cart-companies.mjs",
+    "cart:purge": "node scripts/cart-maintenance.mjs purge",
+    "cart:refresh-origins": "node scripts/refresh-cart-origins.mjs"
   },
   "type": "module",
   "engines": {
@@ -41,6 +47,7 @@
   },
   "devDependencies": {
     "@shopify/api-codegen-preset": "^1.2.0",
+    "@shopify/app-bridge-types": "^0.7.2",
     "@shopify/polaris-types": "^1.0.1",
     "@types/eslint": "^9.6.1",
     "@types/node": "^22.18.8",
@@ -59,11 +66,9 @@
     "typescript": "^5.9.3",
     "vite": "^6.3.6"
   },
-  "workspaces": {
-    "packages": [
-      "extensions/*"
-    ]
-  },
+  "workspaces": [
+    "extensions/*"
+  ],
   "trustedDependencies": [
     "@shopify/plugin-cloudflare"
   ],
@@ -78,5 +83,6 @@
     "overrides": {
       "qs": "^6.16.0"
     }
-  }
+  },
+  "author": "richard-azambuja"
 }

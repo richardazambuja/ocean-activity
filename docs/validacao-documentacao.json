@@ -1,0 +1,117 @@
+{
+  "checkedAt": "2026-12-08T14:06:21.095970+00:00",
+  "scope": "Somente documentação; sem execução de migrations/testes de banco e sem consulta a produção",
+  "markdownFiles": 9,
+  "localLinksChecked": 141,
+  "anchorsChecked": 24,
+  "brokenLinks": [],
+  "mermaidBlocks": 3,
+  "mermaidReview": "Estrutura e conteúdo revisados; sem instalação de um renderizador externo",
+  "svgFilesParsed": 5,
+  "screenshots": [
+    {
+      "file": "01-painel.png",
+      "width": 1586,
+      "height": 1234
+    },
+    {
+      "file": "01-painel-mobile.png",
+      "width": 390,
+      "height": 2169
+    },
+    {
+      "file": "02-carrinhos.png",
+      "width": 1586,
+      "height": 1407
+    },
+    {
+      "file": "02-carrinhos-mobile.png",
+      "width": 390,
+      "height": 2312
+    },
+    {
+      "file": "03-detalhes-carrinho.png",
+      "width": 1586,
+      "height": 1828
+    },
+    {
+      "file": "03-detalhes-carrinho-mobile.png",
+      "width": 390,
+      "height": 3263
+    },
+    {
+      "file": "04-atividades.png",
+      "width": 1586,
+      "height": 1213
+    },
+    {
+      "file": "04-atividades-mobile.png",
+      "width": 390,
+      "height": 1736
+    },
+    {
+      "file": "05-detalhes-cliente.png",
+      "width": 1586,
+      "height": 1280
+    },
+    {
+      "file": "05-detalhes-cliente-mobile.png",
+      "width": 390,
+      "height": 2304
+    },
+    {
+      "file": "06-clientes-monitorados.png",
+      "width": 1586,
+      "height": 1000
+    },
+    {
+      "file": "06-clientes-monitorados-mobile.png",
+      "width": 390,
+      "height": 1369
+    },
+    {
+      "file": "07-rascunhos.png",
+      "width": 1586,
+      "height": 1078
+    },
+    {
+      "file": "07-rascunhos-mobile.png",
+      "width": 390,
+      "height": 1639
+    },
+    {
+      "file": "08-configuracoes.png",
+      "width": 1586,
+      "height": 1000
+    },
+    {
+      "file": "08-configuracoes-mobile.png",
+      "width": 390,
+      "height": 1219
+    }
+  ],
+  "syntheticCaptureManifestVerified": true,
+  "preservedBaselineFiles": 310,
+  "changedBaselineFiles": [],
+  "originalReadmeArchivedByteEqual": true,
+  "resolvedVersions": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.9.3",
+    "react-router": "7.18.2",
+    "vite": "6.4.4",
+    "prisma": "6.19.3",
+    "@prisma/client": "6.19.3",
+    "@shopify/shopify-app-react-router": "3.0.2",
+    "@shopify/app-bridge-react": "4.2.13",
+    "@shopify/web-pixels-extension": "2.18.0",
+    "eslint": "8.57.1"
+  },
+  "recordedTestResults": {
+    "date": "2026-12-08",
+    "sqlitePassed": 80,
+    "postgresPassed": 80,
+    "testsExecutedDuringDocumentation": false
+  },
+  "newTextCredentialScan": "Sem marcadores de credenciais privadas no conjunto novo; placeholders de ambiente explicitamente identificados"
+}

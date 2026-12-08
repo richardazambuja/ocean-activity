@@ -1,0 +1,217 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+
+model ActivityEvent {
+  eventId    String   @id
+  shop       String
+  clientId   String?
+  customerId String?
+  customerIdVerified Boolean @default(false)
+  eventName  String
+  pageUrl    String?
+  productId  String?
+  quantity   Int?
+  occurredAt DateTime
+  createdAt  DateTime @default(now())
+
+  @@index([shop, occurredAt])
+  @@index([clientId, occurredAt])
+  @@index([eventName])
+}
+
+
+model CustomerIdentityGrant {
+  id         String   @id @default(cuid())
+  shop       String
+  customerId String
+  tokenHash  String   @unique
+  createdAt  DateTime @default(now())
+  expiresAt  DateTime
+  revokedAt  DateTime?
+
+  @@index([shop, customerId])
+  @@index([expiresAt])
+}
+
+model PersistentCart {
+  draftAttempts CartDraftAttempt[]
+  id             String   @id @default(cuid())
+  shop           String
+  customerId     String
+  generation     String
+  version        Int      @default(0)
+  status         String   @default("EMPTY")
+  itemsJson      String   @default("[]")
+  contentHash    String
+  currency       String   @default("BRL")
+  total          Int      @default(0)
+  brazilTotal    Int      @default(0)
+  chinaTotal     Int      @default(0)
+  pieces         Int      @default(0)
+  models         Int      @default(0)
+  searchText     String   @default("")
+  customerName   String   @default("")
+  companyName    String   @default("")
+  companyId String @default("")
+  companyLocationId String @default("")
+  companyLocationName String @default("")
+  companyLinkStatus String @default("UNRESOLVED")
+  skuSearchText String @default("")
+  recoveredAt    DateTime?
+  convertedAt    DateTime?
+  updatedAt      DateTime @default(now())
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
+
+  @@unique([shop, companyId, companyLocationId, customerId], map: "cart_owner_context_key")
+  @@index([shop, companyId, updatedAt])
+  @@index([shop, status, updatedAt])
+  @@index([expiresAt])
+}
+
+model CartBinding {
+  id            String   @id @default(cuid())
+  shop          String
+  customerId    String
+  tokenHash     String
+  cartId        String
+  generation    String
+  version       Int
+  contentHash   String
+  expiresAt     DateTime
+
+  @@unique([shop, customerId, tokenHash, generation, version])
+  @@index([shop, customerId])
+  @@index([expiresAt])
+}
+
+model CartMutation {
+  id           String   @id @default(cuid())
+  shop         String
+  customerId   String
+  mutationId   String
+  requestHash  String
+  version      Int
+  expiresAt    DateTime
+
+  @@unique([shop, customerId, mutationId])
+  @@index([expiresAt])
+}
+
+model CartOrderReceipt {
+  id          String   @id @default(cuid())
+  shop        String
+  orderId     String
+  customerId  String
+  cartId      String
+  generation  String
+  closed      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  expiresAt   DateTime
+
+  @@unique([shop, orderId])
+  @@index([shop, customerId])
+  @@index([expiresAt])
+}
+
+model CartLifecycle {
+  id           String   @id @default(cuid())
+  shop         String
+  customerId   String
+  generation   String
+  recoveredAt  DateTime?
+  convertedAt  DateTime?
+  createdAt    DateTime @default(now())
+  expiresAt    DateTime
+
+  @@unique([shop, customerId, generation])
+  @@index([shop, createdAt])
+  @@index([expiresAt])
+}
+
+model CartPrivacyRequest {
+  id          String   @id @default(cuid())
+  shop        String
+  customerId  String
+  requestId   String
+  status      String   @default("PENDING")
+  createdAt   DateTime @default(now())
+  expiresAt   DateTime
+
+  @@unique([shop, requestId])
+  @@index([shop, status])
+  @@index([expiresAt])
+}
+
+model CartControl {
+  storageBytes BigInt?
+  storageCheckedAt DateTime?
+  storageAlert Boolean @default(false)
+  storageBlocked Boolean @default(false)
+  shop      String   @id
+  enabled   Boolean  @default(false)
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+
+model CartDraftAttempt {
+  id String @id @default(cuid())
+  shop String
+  cartId String
+  cart PersistentCart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  customerId String
+  generation String
+  cartVersion Int
+  contentHash String
+  stage String @default("PREVIEW")
+  actorId String
+  previewKey String
+  previewHash String
+  previewJson String
+  previewExpiresAt DateTime
+  draftId String?
+  draftName String?
+  draftTotal Int?
+  message String @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  expiresAt DateTime
+
+  @@unique([shop, cartId, generation, cartVersion], map: "cart_draft_version_key")
+  @@index([shop, cartId, stage])
+  @@index([shop, customerId])
+  @@index([expiresAt])
+}
